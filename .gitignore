@@ -1,0 +1,29 @@
+-- Ambil tombol dari hierarchy
+local button = script.Parent
+
+-- Ubah teks dan gaya tombol
+button.Text = "Mulai Permainan"
+button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.Font = Enum.Font.GothamBold
+button.TextSize = 24
+button.AnchorPoint = Vector2.new(0.5, 0.5)
+button.Position = UDim2.new(0.5, 0, 0.5, 0) -- Tengah layar
+button.Size = UDim2.new(0, 200, 0, 50)
+button.Visible = true
+
+-- Saat tombol ditekan
+button.MouseButton1Click:Connect(function()
+	local player = game.Players.LocalPlayer
+	button.Text = "Loading..."
+	
+	-- Contoh aksi: teleport pemain jika ada baseplate
+	local spawnLocation = workspace:FindFirstChild("SpawnLocation")
+	if spawnLocation then
+		player.Character:MoveTo(spawnLocation.Position + Vector3.new(0, 5, 0))
+	end
+	
+	button.Text = "Selesai!"
+	wait(2)
+	button.Text = "Mulai Permainan"
+end)
